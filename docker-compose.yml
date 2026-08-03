@@ -1,0 +1,42 @@
+# Minimal middleware for SpireCompass: MySQL (business) + PostgreSQL/pgvector (vectors).
+# If you already run MySQL locally, start only postgres: docker compose up -d postgres
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: spire-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      MYSQL_DATABASE: spire_copilot
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - ./copilot-app/src/main/resources/db/schema_mysql.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - spire-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-root}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: spire-postgres
+    environment:
+      POSTGRES_DB: spire_vector
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - ./copilot-app/src/main/resources/db/schema_pg.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - spire-pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d spire_vector"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  spire-mysql-data:
+  spire-pg-data:
