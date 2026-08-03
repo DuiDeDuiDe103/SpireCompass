@@ -39,6 +39,8 @@ copilot:
     model: qwen2.5
     timeout-ms: 60000
   embedding:
+    # mock | openai(openai-compatible); tests always use mock
+    type: mock
     base-url: http://localhost:11434/v1
     api-key: changeme
     model: qwen3-embedding

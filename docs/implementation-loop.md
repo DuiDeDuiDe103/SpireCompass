@@ -63,11 +63,16 @@
 - Verification: FactParsingChunkingTest 9 tests + 全套 32 tests 0 failures；commit 89f1c18
 - 设计: commonmark+GFM tables 标题栈；JSON 展平并捕获 entityId/entityType；分块换行→句读→硬切回溯、overlap 128、标题变更即 flush
 
+## Iteration 11（阶段 2：Embedding 抽象）
+- Objective: EmbeddingClient 抽象 + MockEmbeddingClient（SHA-256 种子、单位归一）+ 维度守卫
+- Verification: EmbeddingClientTest 5 tests + 全套 37 tests 0 failures
+- 设计: copilot.embedding.type=mock|openai（matchIfMissing=mock）；EmbeddingVectors.requireDimensions 供向量库写入校验
+
 ## Current iteration
-- Iteration: 11
-- Objective: Embedding 客户端抽象 + Mock 实现 + 维度校验（1536）
-- Acceptance criteria: Mock 可确定性产出 1536 维向量；维度不匹配抛错；单元测试通过
-- Planned files: .../knowledge/embedding/EmbeddingClient.java, MockEmbeddingClient.java, 测试
+- Iteration: 12
+- Objective: pgvector 写入与按 document_id 幂等删除（ChunkVectorStore，vectorJdbcTemplate，维度校验）
+- Acceptance criteria: 真实 PG 容器集成测试：写入→余弦召回→按 document_id 删除→再写入幂等
+- Planned files: .../knowledge/vector/ChunkVectorStore.java, 集成测试
 
 ## Next iteration
-- Next smallest objective: pgvector 写入与按 document_id 幂等删除
+- Next smallest objective: 摄入状态机（UPLOADED→PARSING→CHUNKING→EMBEDDING→INDEXING→INDEXED|FAILED）串联 parse/chunk/embed/store
