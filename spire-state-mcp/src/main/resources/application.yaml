@@ -1,0 +1,11 @@
+server:
+  port: 9099
+
+spring:
+  application:
+    name: spire-state-mcp
+
+spire-state:
+  # CommunicationMod latest state file (atomic rename or JSON-validate + limited retry on read)
+  state-file: D:/JAVA/SlayTheSpire/latest-state.json
+  staleness-seconds: 120
