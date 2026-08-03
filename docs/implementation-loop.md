@@ -58,11 +58,16 @@
 - Verification: `./mvnw -pl copilot-app test` → 23 tests, 0 failures；commit 5a1415c
 - 备注: 该提交哈希为删除事故前历史；git 历史因外部删除丢失，已于事故后从会话转录重建文件并重新建仓
 
+## Iteration 10（阶段 2：事实解析与分块）
+- Objective: md/json/txt 解析 + ChunkBudget 1024/128 分块（边界回溯、章节前缀、SHA-256 chunkHash）
+- Verification: FactParsingChunkingTest 9 tests + 全套 32 tests 0 failures；commit 89f1c18
+- 设计: commonmark+GFM tables 标题栈；JSON 展平并捕获 entityId/entityType；分块换行→句读→硬切回溯、overlap 128、标题变更即 flush
+
 ## Current iteration
-- Iteration: 10
-- Objective: 事实文档解析与分块（md 标题/段落、json 事实条目、txt 段落；ChunkBudget 1024/128；边界回溯；embeddingText 章节前缀）
-- Acceptance criteria: 解析/分块单元测试（超长切分、边界回溯、json 展平、空文档拒绝、章节前缀）
-- Planned files: .../knowledge/ingest/FactParser*.java, FactChunker.java, 测试
+- Iteration: 11
+- Objective: Embedding 客户端抽象 + Mock 实现 + 维度校验（1536）
+- Acceptance criteria: Mock 可确定性产出 1536 维向量；维度不匹配抛错；单元测试通过
+- Planned files: .../knowledge/embedding/EmbeddingClient.java, MockEmbeddingClient.java, 测试
 
 ## Next iteration
-- Next smallest objective: Embedding 客户端抽象 + Mock + 维度校验
+- Next smallest objective: pgvector 写入与按 document_id 幂等删除
