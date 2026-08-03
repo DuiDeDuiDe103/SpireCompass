@@ -1,0 +1,27 @@
+# Build output
+target/
+*.class
+*.jar
+!**/lib/**
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs & runtime data
+*.log
+logs/
+data/
+
+# Local secrets / environment overrides
+application-local.yaml
+application-local.yml
+.env
+
+# Maven wrapper cache
+.mvn/wrapper/maven-wrapper.jar
